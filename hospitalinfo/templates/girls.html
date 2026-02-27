@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girls List | Patient Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #e83e8c;
+            border-bottom: 2px solid #e83e8c;
+            padding-bottom: 10px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #f8f9fa;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #e83e8c;
+            transition: transform 0.2s;
+        }
+        li:hover {
+            transform: translateX(5px);
+            background: #f1f3f5;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background: #5a6268;
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👧 Girls List</h1>
+        
+        {% if girls %}
+            <ul>
+                {% for girl in girls %}
+                    <li>
+                        <strong>{{ girl.name }}</strong> 
+                        <span style="color: #666;">(Age: {{ girl.age }})</span><br>
+                        <small>Doctor: {{ girl.doctor }} | Disease: {{ girl.disease }}</small><br>
+                        <a href="{% url 'patient_detail' girl.id %}">View Details →</a>
+                    </li>
+                {% endfor %}
+            </ul>
+            <p>Total girls: {{ girls|length }}</p>
+        {% else %}
+            <p style="color: #999;">No girls found.</p>
+        {% endif %}
+        
+        <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

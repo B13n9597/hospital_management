@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management System | Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .nav-links a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .header-section p {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Filter Buttons */
+        .filter-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .filter-btn.all {
+            background: #6c757d;
+            color: white;
+        }
+
+        .filter-btn.girls {
+            background: #e83e8c;
+            color: white;
+        }
+
+        .filter-btn.boys {
+            background: #007bff;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Search Bar */
+        .search-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Patients Grid */
+        .patients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .patient-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .patient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .patient-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .patient-info {
+            padding: 1.5rem;
+        }
+
+        .patient-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gender-badge {
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        .gender-badge.male {
+            background: #007bff;
+            color: white;
+        }
+
+        .gender-badge.female {
+            background: #e83e8c;
+            color: white;
+        }
+
+        .patient-details {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .patient-details p {
+            margin: 5px 0;
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .view-btn:hover {
+            background: #5a67d8;
+        }
+
+        /* Doctor Filter Section */
+        .doctor-section {
+            margin-top: 3rem;
+        }
+
+        .doctor-title {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .doctor-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .doctor-btn {
+            padding: 8px 20px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .doctor-btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="logo">
+                <span>🏥 Patient Management System</span>
+            </a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="active">Home</a>
+                <a href="{% url 'girls_list' %}">Girls</a>
+                <a href="{% url 'boys_list' %}">Boys</a>
+                <a href="{% url 'about' %}">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1>Welcome to Patient Management System</h1>
+            <p>Manage and view patient information efficiently</p>
+            
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>{{ patients|length }}</h3>
+                    <p>Total Patients</p>
+                </div>
+                <div class="stat-card">
+                    <h3>
+                        {% with girls=0 %}
+                            {% for patient in patients %}
+                                {% if patient.gender == "Female" %}
+                                    {% with girls=girls|add:1 %}{% endwith %}
+                                {% endif %}
+                            {% endfor %}
+                            {{ girls }}
+                        {% endwith %}
+                    </h3>
+                    <p>Girls</p>
+                </div>
+                <div class="stat-card">
+                    <h3>
+                        {% with boys=0 %}
+                            {% for patient in patients %}
+                                {% if patient.gender == "Male" %}
+                                    {% with boys=boys|add:1 %}{% endwith %}
+                                {% endif %}
+                            {% endfor %}
+                            {{ boys }}
+                        {% endwith %}
+                    </h3>
+                    <p>Boys</p>
+                </div>
+                <div class="stat-card">
+                    <h3>
+                        {% with doctors=patients|dictsort:"doctor"|length %}{{ doctors }}{% endwith %}
+                    </h3>
+                    <p>Doctors</p>
+                </div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-section">
+                <a href="{% url 'home' %}" class="filter-btn all">All Patients</a>
+                <a href="{% url 'girls_list' %}" class="filter-btn girls">👧 Girls Only</a>
+                <a href="{% url 'boys_list' %}" class="filter-btn boys">👦 Boys Only</a>
+            </div>
+
+            <!-- Doctor Filter -->
+            <div class="doctor-section">
+                <h3 class="doctor-title">Filter by Doctor</h3>
+                <div class="doctor-buttons">
+                    {% for patient in patients %}
+                        {% ifchanged patient.doctor %}
+                            <a href="{% url 'doctor_filter' patient.doctor %}" class="doctor-btn">
+                                {{ patient.doctor }}
+                            </a>
+                        {% endifchanged %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search patients by name, disease, or doctor..." onkeyup="searchPatients()">
+        </div>
+
+        <!-- Patients Grid -->
+        <div class="patients-grid" id="patientsGrid">
+            {% for patient in patients %}
+            <div class="patient-card" data-name="{{ patient.name|lower }}" data-disease="{{ patient.disease|lower }}" data-doctor="{{ patient.doctor|lower }}">
+                <img src="{{ patient.image }}" alt="{{ patient.name }}" class="patient-image" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                <div class="patient-info">
+                    <div class="patient-name">
+                        {{ patient.name }}
+                        <span class="gender-badge {% if patient.gender == 'Male' %}male{% else %}female{% endif %}">
+                            {{ patient.gender }}
+                        </span>
+                    </div>
+                    <div class="patient-details">
+                        <p>🔴 Age: {{ patient.age }}</p>
+                        <p>💊 Disease: {{ patient.disease }}</p>
+                        <p>👨‍⚕️ Doctor: {{ patient.doctor }}</p>
+                        <p>📧 Email: {{ patient.email }}</p>
+                    </div>
+                    <a href="{% url 'patient_detail' patient.id %}" class="view-btn">View Details →</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-results">
+                <h3>No patients found</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 Patient Management System. All rights reserved.</p>
+    </div>
+
+    <!-- JavaScript for Search -->
+    <script>
+        function searchPatients() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const grid = document.getElementById('patientsGrid');
+            const cards = grid.getElementsByClassName('patient-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
+                const name = card.getAttribute('data-name');
+                const disease = card.getAttribute('data-disease');
+                const doctor = card.getAttribute('data-doctor');
+                
+                if (name.includes(filter) || disease.includes(filter) || doctor.includes(filter)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

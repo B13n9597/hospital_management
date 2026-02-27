@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ patient.name }} | Patient Details</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .content {
+            padding: 40px;
+        }
+        .patient-image {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .patient-image img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .info-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .info-label {
+            font-size: 0.9em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .actions {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+        .gender-badge {
+            background: {% if patient.gender == 'Male' %}#007bff{% else %}#e83e8c{% endif %};
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Patient Details</h1>
+            <p>Viewing information for {{ patient.name }}</p>
+        </div>
+        
+        <div class="content">
+            <div class="patient-image">
+                <img src="{{ patient.image }}" alt="{{ patient.name }}" onerror="this.src='https://via.placeholder.com/200'">
+            </div>
+            
+            <h2 style="text-align: center; color: #333;">
+                {{ patient.name }}
+                <span class="badge gender-badge">{{ patient.gender }}</span>
+            </h2>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Patient ID</div>
+                    <div class="info-value">#{{ patient.id }}</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Age</div>
+                    <div class="info-value">{{ patient.age }} years</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Disease</div>
+                    <div class="info-value">{{ patient.disease }}</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Attending Doctor</div>
+                    <div class="info-value">{{ patient.doctor }}</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">{{ patient.email }}</div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-label">Gender</div>
+                    <div class="info-value">{{ patient.gender }}</div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <a href="{% url 'home' %}" class="btn btn-primary">← Back to Home</a>
+                {% if patient.gender == 'Female' %}
+                    <a href="{% url 'girls_list' %}" class="btn btn-secondary">View All Girls</a>
+                {% else %}
+                    <a href="{% url 'boys_list' %}" class="btn btn-secondary">View All Boys</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
